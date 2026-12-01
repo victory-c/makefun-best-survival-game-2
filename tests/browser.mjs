@@ -1,8 +1,8 @@
-// Real-input browser playtest. Install Playwright outside the entry, then set PLAYWRIGHT_MODULE.
+// Real-input browser playtest. Resolve Playwright from an ancestor's node_modules outside the entry.
+import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-const { chromium }=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const output=resolve(process.env.SHOT_DIR||'screenshots');mkdirSync(output,{recursive:true});
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 const page=await browser.newPage({viewport:{width:1280,height:800},deviceScaleFactor:1});

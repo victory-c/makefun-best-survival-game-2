@@ -58,10 +58,10 @@ MAKEFUN_OUTPUT_DIR=/absolute/writable/output node main.ts
 node tests/output.mjs /absolute/writable/output
 ```
 
-Browser regression testing uses Playwright installed outside this repository. Serve the repository root on 127.0.0.1:8772, then run:
+Browser regression testing uses the static `import { chromium } from 'playwright'`. Install Playwright in an ancestor directory's node_modules outside this repository (for example, `npm install --prefix .. playwright`). No module specifier is selected from the environment. Serve the repository root on 127.0.0.1:8772, then run:
 
 ```sh
-PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node tests/browser.mjs
+node tests/browser.mjs
 ```
 
 The browser test gathers through keyboard events, constructs all four buildings with actual mouse clicks, survives into the storm, repairs the three wards and reaches the real victory condition. It uses Playwright's clock in 100 ms slices to stress the game's low-FPS substeps and immediate key taps, not a cheat or screenshot-only mode. The field guide's pause/Escape path is checked too. window.saltwake exposes only a serialized snapshot and coordinate projection; it cannot mutate the game. Screenshots are untouched JPEG browser captures of that playthrough, not renders assembled outside the game.
