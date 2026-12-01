@@ -47,8 +47,8 @@ export function updateSurvival(s,input,dt,sound) {
   if(s.spawnTimer<=0&&s.enemies.filter(e=>e.hp>0).length<12){spawnThreat(s);s.spawnTimer=s.night>.3?7.5:22;}
   updateThreats(s,dt,lights,sound);
   updateParticles(s,dt);
-  if(s.lastNote===0&&phase>.45){notify(s,'Dusk is coming. Feed a fire. Do not follow the voices into the sea.');s.lastNote=s.day;}
-  if(phase<.1&&s.lastNote<s.day&&s.day>1){notify(s,`Dawn ${s.day}. The hush recedes; the shore has new salvage.`);s.lastNote=0;}
+  if(s.lastDusk!==s.day&&phase>.45){notify(s,'Dusk is coming. Feed a fire. Do not follow the voices into the sea.');s.lastDusk=s.day;}
+  if(s.lastDawn!==s.day&&s.day>1){notify(s,`Dawn ${s.day}. The hush recedes; the shore has new salvage.`);s.lastDawn=s.day;}
   if(p.hp<=0){p.hp=0;s.over=true;s.won=false;sound?.('death');}
 }
 function updateThreats(s,dt,lights,sound) {

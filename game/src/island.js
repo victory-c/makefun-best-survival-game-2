@@ -25,11 +25,13 @@ export function nearestResource(state, range=74) {
   return nearest;
 }
 export function nearestInteractable(state) {
-  const p=state.player;
-  const ward=state.wards.find(w=>!w.lit&&distance(p,w)<88); if(ward)return ward;
-  if(distance(p,state.tower)<110)return state.tower;
-  const fire=state.buildings.find(b=>b.type==='fire'&&distance(p,b)<65&&b.fuel<100);if(fire)return fire;
-  return nearestResource(state);
+  const p=state.player,candidates=[];
+  const node=nearestResource(state);if(node)candidates.push({target:node,score:distance(p,node)});
+  for(const ward of state.wards)if(!ward.lit&&distance(p,ward)<88)candidates.push({target:ward,score:distance(p,ward)});
+  const entrance={x:state.tower.x,y:state.tower.y+25};
+  if(distance(p,entrance)<90)candidates.push({target:state.tower,score:distance(p,entrance)});
+  for(const fire of state.buildings)if(fire.type==='fire'&&distance(p,fire)<65&&fire.fuel<85)candidates.push({target:fire,score:distance(p,fire)});
+  candidates.sort((a,b)=>a.score-b.score);return candidates[0]?.target||null;
 }
 export function emit(state, x, y, color, count=12, force=70) {
   for(let i=0;i<count;i++) {const a=Math.random()*TAU,s=force*(.3+Math.random());state.particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-20,life:.4+Math.random()*.5,max:1,color,size:1+Math.random()*3});}

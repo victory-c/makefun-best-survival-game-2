@@ -13,7 +13,7 @@ export class IslandRenderer {
   screenToWorld(x,y){return {x:x/this.scale+this.camera.x,y:y/this.scale+this.camera.y};}
   render(s,input,dt) {
     const c=this.c,w=this.width/this.scale,h=this.height/this.scale;
-    const desiredX=s.player.x-w*.47,desiredY=s.player.y-h*.54;
+    const desiredX=s.player.x-w*.47,desiredY=s.player.y-h*.64;
     this.camera.x=lerp(this.camera.x,clamp(desiredX,70,2400-w-30),Math.min(1,dt*5));
     this.camera.y=lerp(this.camera.y,clamp(desiredY,80,1800-h-30),Math.min(1,dt*5));
     const cam={x:this.camera.x+(Math.random()-.5)*s.shake,y:this.camera.y+(Math.random()-.5)*s.shake};

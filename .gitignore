@@ -1,0 +1,4 @@
+playtest-progress.json
+node_modules/
+output/
+*.log
