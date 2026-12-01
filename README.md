@@ -55,6 +55,7 @@ main.ts is the deterministic Node 22 submission adapter. It resolves assets rela
 ```sh
 node tests/simulation.mjs
 MAKEFUN_OUTPUT_DIR=/absolute/writable/output node main.ts
+node tests/output.mjs /absolute/writable/output
 ```
 
 Browser regression testing uses Playwright installed outside this repository. Serve the repository root on 127.0.0.1:8772, then run:
@@ -63,7 +64,7 @@ Browser regression testing uses Playwright installed outside this repository. Se
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node tests/browser.mjs
 ```
 
-The browser test gathers through keyboard events, constructs all four buildings with actual mouse clicks, survives into the storm, repairs the three wards and reaches the real victory condition. It uses Playwright's clock to drive normal animation frames, not a cheat or screenshot-only mode. window.saltwake exposes only a serialized snapshot and coordinate projection; it cannot mutate the game. Screenshots are untouched JPEG browser captures of that playthrough, not renders assembled outside the game.
+The browser test gathers through keyboard events, constructs all four buildings with actual mouse clicks, survives into the storm, repairs the three wards and reaches the real victory condition. It uses Playwright's clock in 100 ms slices to stress the game's low-FPS substeps and immediate key taps, not a cheat or screenshot-only mode. The field guide's pause/Escape path is checked too. window.saltwake exposes only a serialized snapshot and coordinate projection; it cannot mutate the game. Screenshots are untouched JPEG browser captures of that playthrough, not renders assembled outside the game.
 
 The kit explicitly has no local scorer for this competition: the server compares valid games. Repository preflight and sandbox-output validation are separate from a competition score. Transcript bundling and submission are delegated to the recording wrapper, not performed by the game or these tests.
 

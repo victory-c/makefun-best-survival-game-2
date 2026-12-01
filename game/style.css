@@ -36,7 +36,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .legend i{display:inline-block;width:5px;height:5px;background:#86d1b0;border-radius:50%;margin-right:6px;box-shadow:0 0 8px #86d1b0}
 #toast{position:absolute;top:126px;left:50%;transform:translateX(-50%);padding:9px 20px;background:#122a30e8;border:1px solid #d6b66d66;opacity:0;transition:opacity .25s;color:#e8d5ad;font-size:12px;white-space:nowrap}
 #toast.visible{opacity:1}
-#interaction{position:absolute;left:50%;top:calc(64% - 80px);transform:translateX(-50%);font-size:11px;letter-spacing:.5px;text-shadow:0 2px 4px #000;background:#10262cdd;border:1px solid #b4c5ad55;padding:7px 12px;display:none}
+#interaction{position:absolute;left:50%;top:calc(64% + 24px);transform:translateX(-50%);font-size:11px;letter-spacing:.5px;text-shadow:0 2px 4px #000;background:#10262cdd;border:1px solid #b4c5ad55;padding:7px 12px;display:none}
 #journal{position:absolute;bottom:185px;left:32px;width:235px;padding:12px 16px}
 #journal .eyebrow{font-size:8px}
 #journal p{font-family:Georgia,serif;font-size:13px;font-style:italic;color:#c1c7b5;margin:5px 0;line-height:1.5}

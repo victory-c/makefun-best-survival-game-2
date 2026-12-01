@@ -59,8 +59,15 @@ function updateThreats(s,dt,lights,sound) {
     const target=repel?{x:e.x+(e.x-repel.x),y:e.y+(e.y-repel.y)}:p;
     const d=distance(e,target)||1,speed=e.kind==='crawler'?42+4*s.day:65+4*s.day;
     if(!repel||d>0){e.x+=(target.x-e.x)/d*speed*dt;e.y+=(target.y-e.y)/d*speed*dt;}
+    // A shoal, not a single unreadable pile: give each threat its own silhouette and attack space.
+    for(const other of s.enemies){
+      if(other===e||other.hp<=0)continue;
+      let dx=e.x-other.x,dy=e.y-other.y,apart=Math.hypot(dx,dy);
+      if(apart<34){if(apart<.01){dx=1;dy=0;apart=1;}const push=(34-apart)*dt*2.5;e.x+=dx/apart*push;e.y+=dy/apart*push;}
+    }
     if(landHeight(e.x,e.y)<.01){e.x+=(1180-e.x)*dt*.4;e.y+=(870-e.y)*dt*.4;}
-    for(const trap of s.buildings.filter(b=>b.type==='trap'&&b.charges>0))if(distance(e,trap)<35){e.hp-=55;trap.charges--;emit(s,e.x,e.y,'#d8ba8a',15);floatText(s,e.x,e.y-30,'SNARED');if(e.hp<=0){s.stats.kills++;s.inventory.food++;}e.x+=50;}
+    for(const trap of s.buildings.filter(b=>b.type==='trap'&&b.charges>0))if(e.hp>0&&distance(e,trap)<35){e.hp-=55;trap.charges--;emit(s,e.x,e.y,'#d8ba8a',15);floatText(s,e.x,e.y-30,'SNARED');if(e.hp<=0){s.stats.kills++;s.inventory[e.kind==='crawler'?'food':'ember']++;}e.x+=50;}
+    if(e.hp<=0)continue;
     if(distance(e,p)<32&&e.cooldown<=0&&p.invulnerable<=0){p.hp-=e.kind==='crawler'?10:14;p.invulnerable=1;e.cooldown=1.5;s.shake=7;s.flash=.35;emit(s,p.x,p.y-15,'#e78778',12);sound?.('hurt');}
     if(e.kind==='hushwing'&&s.night<.05)e.hp-=dt*10;
   }

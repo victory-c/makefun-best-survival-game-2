@@ -20,8 +20,17 @@ window.addEventListener('keydown',e=>{
   const key=e.key.length===1?e.key.toLowerCase():e.key;
   if([' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(key))e.preventDefault();
   input.keys.add(key);if(e.repeat)return;
-  if(key==='Escape'){if(state.selected)state.selected=null;else if(state.started&&!state.over)togglePause();}
+  if(key==='Escape'){
+    if(state.selected)state.selected=null;
+    else if(state.started&&!state.over){
+      const modal=document.getElementById('modal');
+      if(!modal.classList.contains('hidden')){modal.classList.add('hidden');state.paused=false;document.getElementById('pause').textContent='Ⅱ';}
+      else togglePause();
+    }
+  }
   if(!state.started||state.paused||state.over)return;
+  if(key==='e')interact(state,sound);
+  if(key===' ')strike(state,sound);
   if(key==='f')eat(state,sound);
   const recipe=RECIPES.find(r=>r.key===key);if(recipe)select(recipe.type);
 });
