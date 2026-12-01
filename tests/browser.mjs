@@ -10,6 +10,7 @@ const errors=[],requests=[];page.on('pageerror',e=>errors.push(e.message));page.
 await page.clock.install();
 await page.goto(process.env.GAME_URL||'http://127.0.0.1:8772/game/');
 await page.waitForFunction(()=>window.saltwake);
+await page.clock.pauseAt(await page.evaluate(()=>Date.now()+1000));
 await page.click('#begin');
 const snapshot=()=>page.evaluate(()=>window.saltwake.snapshot());
 const tick=ms=>page.clock.runFor(Math.round(ms));

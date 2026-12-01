@@ -7,10 +7,18 @@ import { nearestInteractable } from './island.js';
 export class IslandRenderer {
   constructor(canvas,state) {
     this.canvas=canvas;this.c=canvas.getContext('2d',{alpha:false});this.ground=paintIslandGround(state);
-    this.dark=document.createElement('canvas');this.camera={x:state.player.x-640,y:state.player.y-420};this.width=1280;this.height=800;this.scale=1;this.resize();
+    this.dark=document.createElement('canvas');this.sprites=new Map();this.camera={x:state.player.x-640,y:state.player.y-420};this.width=1280;this.height=800;this.scale=1;this.resize();
   }
   resize(){const dpr=Math.min(devicePixelRatio||1,2);this.width=innerWidth;this.height=innerHeight;this.canvas.width=innerWidth*dpr;this.canvas.height=innerHeight*dpr;this.dark.width=this.canvas.width;this.dark.height=this.canvas.height;this.dpr=dpr;this.scale=Math.min(this.width/1280,this.height/800)*1.08;}
   screenToWorld(x,y){return {x:x/this.scale+this.camera.x,y:y/this.scale+this.camera.y};}
+  drawCachedResource(c,n,time) {
+    if(n.type==='ember'||n.amount<=0){drawResource(c,n,time);return;}
+    const variant=Math.floor(n.seed*10)%20,key=n.type+'-'+variant;
+    let sprite=this.sprites.get(key);
+    if(!sprite){sprite=document.createElement('canvas');sprite.width=160;sprite.height=180;drawResource(sprite.getContext('2d'),{...n,x:80,y:155,seed:variant*.37182,hit:0},0);this.sprites.set(key,sprite);}
+    const shake=n.hit>0?Math.sin(n.hit*70)*5:0;
+    c.save();c.translate(n.x+shake,n.y);if(n.type==='tree')c.rotate(Math.sin(time*.6+n.seed)*.009);c.drawImage(sprite,-80,-155);c.restore();
+  }
   render(s,input,dt) {
     const c=this.c,w=this.width/this.scale,h=this.height/this.scale;
     const desiredX=s.player.x-w*.47,desiredY=s.player.y-h*.64;
@@ -29,7 +37,7 @@ export class IslandRenderer {
       if(obj.type==='keeper')drawKeeper(c,s.player,s.time);
       else if(obj.type==='threat')drawThreat(c,obj,s.time);
       else if(obj===s.tower)drawStructure(c,{...obj,lit:s.towerLit},s.time);
-      else if(['tree','wood','stone','food','ember'].includes(obj.type))drawResource(c,obj,s.time);
+      else if(['tree','wood','stone','food','ember'].includes(obj.type))this.drawCachedResource(c,obj,s.time);
       else drawStructure(c,obj,s.time);
       c.restore();
     }
@@ -45,6 +53,7 @@ export class IslandRenderer {
     if(s.flash>0){c.fillStyle=`rgba(171,64,48,${s.flash*.6})`;c.fillRect(0,0,w,h);}
   }
   drawNight(s,cam,w,h){
+    if(s.night<.02&&!s.towerLit)return;
     const c=this.c,d=this.dark.getContext('2d');d.setTransform(this.dpr*this.scale,0,0,this.dpr*this.scale,0,0);d.globalCompositeOperation='source-over';d.clearRect(0,0,w,h);d.fillStyle=`rgba(7,20,38,${.04+s.night*.65})`;d.fillRect(0,0,w,h);
     d.globalCompositeOperation='destination-out';
     const lights=[{x:s.player.x,y:s.player.y-18,r:125,p:.78},...s.buildings.filter(b=>b.fuel>0&&(b.type==='fire'||b.type==='ward')).map(b=>({...b,r:b.type==='fire'?210:230,p:1})),...s.wards.filter(b=>b.lit).map(b=>({...b,r:240,p:1}))];

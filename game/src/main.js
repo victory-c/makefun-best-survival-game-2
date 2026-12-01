@@ -34,7 +34,13 @@ document.getElementById('help').onclick=()=>{if(!state.over)hud.guide(state);};
 function togglePause(){state.paused=!state.paused;document.getElementById('pause').textContent=state.paused?'▶':'Ⅱ';}
 document.getElementById('pause').onclick=()=>{if(state.started&&!state.over)togglePause();};
 let previous=performance.now(),uiTime=0;
-function frame(now){const dt=Math.min(.05,(now-previous)/1000);previous=now;updateSurvival(state,input,dt,sound);renderer.render(state,input,dt);uiTime+=dt;if(uiTime>.09){hud.update(state,uiTime);uiTime=0;}requestAnimationFrame(frame);}
+function frame(now){
+  const elapsed=Math.min(.2,(now-previous)/1000);previous=now;
+  // Substeps keep cold, collision and combat consistent even on a slow software-rendered browser.
+  let remaining=elapsed;while(remaining>0){const step=Math.min(1/40,remaining);updateSurvival(state,input,step,sound);remaining-=step;}
+  renderer.render(state,input,elapsed);uiTime+=elapsed;
+  if(uiTime>.09){hud.update(state,uiTime);uiTime=0;}requestAnimationFrame(frame);
+}
 requestAnimationFrame(frame);
 // A read-only observability surface for browser regression tests; no hidden resources or screenshot states.
 window.saltwake=Object.freeze({snapshot:()=>JSON.parse(JSON.stringify({player:state.player,inventory:state.inventory,time:state.time,day:state.day,night:state.night,stats:state.stats,wards:state.wards,buildings:state.buildings,enemies:state.enemies,nodes:state.nodes,over:state.over,won:state.won,paused:state.paused,selected:state.selected,events:state.events})),project:(x,y)=>({x:(x-renderer.camera.x)*renderer.scale,y:(y-renderer.camera.y)*renderer.scale})});
