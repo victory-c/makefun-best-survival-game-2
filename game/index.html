@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111f25"><title>Saltwake — The Last Lighthouse</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="world" aria-label="Saltwake survival island. Move with WASD, gather with E, attack with mouse."></canvas>
+<div id="hud">
+<header class="brand"><span class="eyebrow">A TIDEBORN SURVIVAL</span><h1>SALTWAKE<span>✦</span></h1><div class="subtitle">THE LAST LIGHTHOUSE</div></header>
+<section class="vitals glass"><div class="stat"><span>♥ &nbsp; VITALITY</span><b id="healthText">100</b><div class="track"><i id="healthBar"></i></div></div><div class="stat hunger"><span>◈ &nbsp; NOURISHMENT</span><b id="hungerText">100</b><div class="track"><i id="hungerBar"></i></div></div><div class="stat warmth"><span>♨ &nbsp; WARMTH</span><b id="warmthText">100</b><div class="track"><i id="warmthBar"></i></div></div></section>
+<section class="clock glass"><div id="phase">DAY 01 · LOW TIDE</div><div class="clockline"><span>☀</span><div class="cycle"><i id="cycleDot"></i></div><span>☾</span></div><small id="weather">The sea is holding its breath.</small></section>
+<section class="quest glass"><span class="eyebrow">YOUR WAY HOME</span><h2>Wake the lighthouse</h2><p id="objective">Salvage the shore. Build a fire before dusk.</p><div id="questSteps"></div><div class="legend"><i></i> Lit wards hold back the hush.</div></section>
+<div id="toast" role="status"></div>
+<div id="interaction"></div>
+<div id="journal" class="glass"><span class="eyebrow">FIELD NOTES</span><p id="note">The tide took everything but your lantern.</p></div>
+<div id="resources" class="glass"></div>
+<div id="toolbar"></div>
+<footer><span>WASD <em>move</em> · SHIFT <em>sprint</em> · E <em>gather / tend</em> · CLICK / SPACE <em>strike</em> · F <em>eat</em> · 1–4 <em>build</em></span><button id="sound">SOUND OFF</button><button id="help">? FIELD GUIDE</button><button id="pause">Ⅱ</button></footer>
+</div>
+<div id="modal" class="veil">
+<article class="intro glass"><span class="eyebrow">AN ORIGINAL SURVIVAL TALE</span><h2>Saltwake</h2><div class="rule">THE LAST LIGHTHOUSE</div><p>The ocean has forgotten the shore.<br>You are its last keeper.</p><p class="story">Gather driftwood, break saltstone, and harvest ember blooms. Build a refuge against the rising tide. When night comes, the hush will follow your light.</p><div class="intro-grid"><div><b>01 / SALVAGE</b><span>WASD to walk. E near resources.<br>Hold SHIFT to run.</span></div><div><b>02 / SHELTER</b><span>1–4 select a blueprint, click to build.<br>Fire keeps you warm; wards repel.</span></div><div><b>03 / SURVIVE</b><span>Click or SPACE to strike. F to eat.<br>Repair 3 wards, then light the tower.</span></div></div><button id="begin" class="primary">TAKE UP THE LANTERN <span>→</span></button><small>No downloads. No accounts. Just you and the tide.</small></article>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
